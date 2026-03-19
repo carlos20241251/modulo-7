@@ -57,3 +57,63 @@ ir a  Debian sudo chown -R adrian1:sambashare /srv/samba/shared
 sudo chmod -R 7770 /srv/samba/shared
 despues ir a maquina windows buscar Adrian 99 selecionar y pegar  el zumzum de la carabela
 ir a Debian ls y cat adrian99.txt para ver 
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+practica III
+su
+date
+sudo apt update && sudo apt upgrade -y
+sudo apt install samba krb5-user winbind smbclient dnsutils -y
+Durante la instalación de Kerberos
+
+Default Kerberos realm: SO3.INET solo una vez
+enter y enter 
+crear el dominio 
+sudo mv /etc/samba/smb.conf /etc/samba/smb.conf.back
+
+sudo samba-tool domain provision --use-rfc2307 --interactive
+
+Realm	SO3.INET
+Domain	SO3 enter vacio 
+Server Role	dc enter vacio 
+DNS backend	SAMBA_INTERNAL enter vacio 
+DNS forwarder IP poner 	8.8.8.8
+Administrator password	carlos@26
+iniciar servicio active directory 
+sudo systemctl stop smbd nmbd winbind
+sudo systemctl disable smbd nmbd winbind
+
+sudo systemctl unmask samba-ad-dc
+sudo systemctl enable samba-ad-dc
+sudo systemctl start samba-ad-dc
+sudo systemctl status samba-ad-dc
+para revisiar el control del dominio 
+sudo samba-tool domain info 127.0.0.1
+crear el usuario para windows 
+sudo samba-tool user create lanegracubana 2024-1251cc
+lista disponibles 
+sudo samba-tool user list
+
+sudo nano /etc/resolv.conf
+
+borramos todo
+
+poner search SO3.INET
+ poner nameserver 127.0.0.1
+para ver si el DNS funciona 
+host -t A so3.inet
+
+
+ en el  CMD windows  ejecuta:
+
+ipconfig /flushdns
+nslookup so3.inet
+ping so3.inet
+para unir el windows  al dominide samba 
+window + r  sysdm.cpl
+ir a cambiar seleccionar el dominio  
+
+SO3.INET
+ok
+Usuario: Administrator
+Contraseña: carlos@26  
+SO3\lanegracubana contraseña 2024-1251cc
